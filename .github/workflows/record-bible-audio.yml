@@ -3,8 +3,8 @@ name: Record Bible audio
 # Voices the verses the audio library is still missing and files each clip on
 # its book's GitHub release. Calls the app's own recording function, so no
 # Base44 integration credits are used and nothing depends on the Base44
-# scheduler. Needs one repository secret: GITHUB_CRON_TOKEN, matching the app's
-# GITHUB_CRON_TOKEN secret.
+# scheduler. Needs one repository secret: KJB_CRON_TOKEN, matching the app's
+# KJB_CRON_TOKEN secret.
 
 concurrency:
   group: record-bible-audio
@@ -25,11 +25,11 @@ jobs:
     steps:
       - name: Voice missing verses to GitHub
         env:
-          TOKEN: ${{ secrets.GITHUB_CRON_TOKEN }}
+          TOKEN: ${{ secrets.KJB_CRON_TOKEN }}
         run: |
           set -euo pipefail
           if [ -z "${TOKEN:-}" ]; then
-            echo "GITHUB_CRON_TOKEN is not set for this repository." >&2
+            echo "KJB_CRON_TOKEN is not set for this repository." >&2
             exit 1
           fi
           for pass in 1 2 3 4 5 6; do
